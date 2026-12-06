@@ -1,0 +1,56 @@
+<div class="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-12">
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg border border-slate-100 p-8">
+
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h1 class="text-2xl font-bold tracking-tight text-slate-900">Welcome back</h1>
+      <p class="text-sm text-slate-500 mt-1">Sign in to your account to continue</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Enter your email</mat-label>
+        <input matInput type="email" placeholder="pat@example.com" class="placeholder:!text-transparent focus:placeholder:!text-neutral-500" formControlName="email" />
+        @if (loginForm.controls.email.hasError('email')) {
+          <mat-error>Please enter a valid email address</mat-error>
+        }
+        @if (loginForm.controls.email.hasError('required')) {
+          <mat-error>Email field is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Enter your password</mat-label>
+        <input matInput type="password" formControlName="password" />
+        @if (loginForm.controls.password.hasError('required')) {
+          <mat-error>Password field is required</mat-error>
+        }
+      </mat-form-field>
+
+      @if (errorMessage()) {
+        <div class="p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <pre>{{ loginForm.value | json }} | Valid: {{ loginForm.valid }}</pre>
+
+      <button
+        type="submit"
+        mat-flat-button
+        color="primary"
+        class="w-full !h-11 !text-base !font-medium mt-2"
+        [disabled]="loginForm.invalid || isLoading()"
+      >
+        {{ isLoading() ? 'Logging in...' : 'Log in' }}
+      </button>
+
+      <a routerLink="/register" class="cursor-pointer text-sm text-blue-500 hover:underline text-center">
+        Don't have an account? Register
+      </a>
+
+    </form>
+  </div>
+</div>
