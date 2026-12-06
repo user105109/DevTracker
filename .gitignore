@@ -1,0 +1,16 @@
+# Environment variables (NEVER commit secrets)
+.env
+
+# IntelliJ IDEA / IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
