@@ -24,11 +24,11 @@ export const routes: Routes = [
   //   canActivate: [authGuard],
   //   loadComponent: () => import('./components/want-to-learn/want-to-learn.component').then(m => m.WantToLearnComponent)
   // },
-  // {
-  //   path: 'categories',
-  //   canActivate: [authGuard],
-  //   loadComponent: () => import('./components/categories/categories.component').then(m => m.CategoriesComponent)
-  // },
+  {
+    path: 'categories',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/categories/categories').then(m => m.Categories)
+  },
 
   { path: '**', redirectTo: '/my-competencies'}
 ];

@@ -1,0 +1,5 @@
+export enum Demand {
+  ESSENTIAL = 'ESSENTIAL',
+  IMPORTANT = 'IMPORTANT',
+  GOOD_TO_KNOW = 'GOOD_TO_KNOW'
+}

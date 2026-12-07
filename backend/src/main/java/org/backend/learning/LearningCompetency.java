@@ -42,18 +42,3 @@ public class LearningCompetency {
     @Column(nullable = false)
     private Long userId;
 }
-
-//id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-//name VARCHAR(120) NOT NULL UNIQUE,
-//description TEXT,
-//proficiency VARCHAR(30) NOT NULL,
-//demand VARCHAR(30) NOT NULL,
-//certifications INTEGER DEFAULT 0,
-//projects INTEGER DEFAULT 0,
-//courses INTEGER DEFAULT 0,
-//category_id BIGINT NOT NULL,
-//user_id BIGINT NOT NULL,
-//created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-//updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-//CONSTRAINT uk_categories_user_name UNIQUE (user_id, name),
-//CONSTRAINT uk_categories_user_name UNIQUE (category_id, name)
