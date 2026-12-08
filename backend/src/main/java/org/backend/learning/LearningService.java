@@ -23,8 +23,8 @@ public class LearningService {
     private final CurrentUser currentUser;
 
     public LearningResponse createLearningCompetency(LearningRequest request) {
-        if (learningRepository.existsByNameAndUserId(request.name(), currentUser.getUserId())) {
-            throw new IllegalStateException("Competency with this name already exists");
+        if (learningRepository.existsByNameIgnoreCaseAndUser_Id(request.name(), currentUser.getUserId())) {
+            throw new IllegalArgumentException("Competency with this name already exists");
         }
 
         User user = currentUser.getUser();

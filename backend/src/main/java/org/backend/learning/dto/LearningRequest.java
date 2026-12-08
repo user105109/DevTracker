@@ -1,12 +1,14 @@
 package org.backend.learning.dto;
 
 import jakarta.validation.constraints.*;
+import lombok.Builder;
 import org.backend.category.Category;
 import org.backend.common.enums.Demand;
 import org.backend.common.enums.Proficiency;
 import org.backend.learning.LearningCompetency;
 import org.backend.user.User;
 
+@Builder
 public record LearningRequest(
         @NotBlank(message = "Name is required")
         @Size(min = 2, max = 120, message = "Name must be 2 characters at least")
