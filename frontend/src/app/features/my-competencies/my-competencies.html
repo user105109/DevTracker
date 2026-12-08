@@ -1,1 +1,64 @@
-<p>my-competencies works!</p>
+<div class="mx-auto max-w-6xl p-6">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-gray-900">My Competencies</h1>
+    <button
+      type="button"
+      mat-flat-button
+      color="primary"
+      (click)="openAddModal()">
+      + Add Competency
+    </button>
+  </div>
+
+  <!-- Error Banner -->
+  @if (errMessage() && !isModalOpen) {
+    <div class="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+      {{ errMessage() }}
+    </div>
+  }
+
+  <!-- Category Filter Tabs -->
+  <app-category-tabs
+    [categories]="categories()"
+    [selectedCategoryId]="selectedCategoryId"
+    (categorySelected)="selectedCategoryId = $event" />
+
+  <!-- Competencies Grid -->
+  <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    @for (comp of filteredCompetencies; track comp.id) {
+      <app-competency-card
+        type="learning"
+        [competency]="comp"
+        (edit)="openEditModal(comp)"
+        (delete)="openDeleteModal(comp)" />
+    } @empty {
+      <div class="col-span-full rounded-xl border border-dashed border-gray-300 py-12 text-center text-sm text-gray-500">
+        No competencies found. Click "+ Add Competency" to create one.
+      </div>
+    }
+  </div>
+
+</div>
+
+<!-- Add / Edit Form Modal -->
+@if (isModalOpen) {
+  <app-competency-form
+    type="learning"
+    [initialData]="editingCompetency"
+    [categories]="categories()"
+    [errMessage]="errMessage()"
+    (save)="handleSave($event)"
+    (cancel)="closeModal()" />
+}
+
+<!-- Delete Confirmation Dialog -->
+@if (competencyToDelete) {
+  <app-confirm-dialog
+    title="Delete Competency"
+    [message]="'Are you sure you want to delete ' + competencyToDelete.name + '?'"
+    confirmText="Delete"
+    (confirmed)="confirmDelete()"
+    (cancelled)="competencyToDelete = null" />
+}

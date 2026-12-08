@@ -38,7 +38,15 @@ export class Categories implements OnInit{
   )
 
   async ngOnInit() {
-    this.categories.set(await firstValueFrom(this.categoryService.getAllCategories()));
+    try {
+      const cat = await firstValueFrom(this.categoryService.getAllCategories());
+
+      this.categories.set(cat);
+
+    } catch (error) {
+      console.error('Error fetching data:', error);
+      this.errMessage.set('Error fetching data');
+    }
   }
 
   openAddModal() {

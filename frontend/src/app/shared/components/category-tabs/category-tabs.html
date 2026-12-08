@@ -1,0 +1,23 @@
+<div class="mt-6 flex flex-wrap items-center gap-2 border-b border-gray-200 pb-3">
+  <!-- "All" Tab -->
+  <button
+    type="button"
+    (click)="categorySelected.emit(null)"
+    [class]="selectedCategoryId() === null
+      ? 'rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm'
+      : 'rounded-full bg-gray-100 px-4 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-200'">
+    All
+  </button>
+
+  <!-- Category Tabs -->
+  @for (category of categories(); track category.id) {
+    <button
+      type="button"
+      (click)="categorySelected.emit(category.id)"
+      [class]="selectedCategoryId() === category.id
+        ? 'rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm'
+        : 'rounded-full bg-gray-100 px-4 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-200'">
+      {{ category.name }}
+    </button>
+  }
+</div>

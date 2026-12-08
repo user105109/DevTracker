@@ -1,0 +1,157 @@
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+  (click)="cancel.emit()">
+
+  <div
+    class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6 shadow-xl"
+    (click)="$event.stopPropagation()">
+
+    <h2 class="text-xl font-bold text-gray-900">
+      {{ initialData() ? 'Edit' : 'Add' }}
+      {{ type() === 'learning' ? 'Competency' : 'Want to Learn Competency' }}
+    </h2>
+
+    @if (errMessage()) {
+      <div class="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        {{ errMessage() }}
+      </div>
+    }
+
+    <form [formGroup]="competencyForm" (ngSubmit)="onSubmit()" class="mt-4 space-y-3">
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Competency Name</mat-label>
+        <input matInput formControlName="name" placeholder="e.g., Spring Boot" />
+        @if (competencyForm.controls.name.hasError('required')) {
+          <mat-error>Name is required</mat-error>
+        } @else if (competencyForm.controls.name.hasError('minlength')) {
+          <mat-error>Must be at least 2 characters</mat-error>
+        } @else if (competencyForm.controls.name.hasError('maxlength')) {
+          <mat-error>Cannot exceed 120 characters</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Category</mat-label>
+          <mat-select formControlName="categoryId">
+            @for (cat of categories(); track cat.id) {
+              <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
+            }
+          </mat-select>
+          @if (competencyForm.controls.categoryId.hasError('required')) {
+            <mat-error>Category is required</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Demand</mat-label>
+          <mat-select formControlName="demand">
+            @for (d of demands; track d) {
+              <mat-option [value]="d">{{ d | titlecase }}</mat-option>
+            }
+          </mat-select>
+          @if (competencyForm.controls.demand.hasError('required')) {
+            <mat-error>Demand is required</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      @if (type() === 'learning') {
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Proficiency Level</mat-label>
+          <mat-select formControlName="proficiency">
+            @for (p of proficiencies; track p) {
+              <mat-option [value]="p">{{ p | titlecase }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <div class="grid grid-cols-3 gap-3">
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Certificates</mat-label>
+            <input matInput type="number" min="0" formControlName="certifications" />
+            @if (competencyForm.controls.certifications.hasError('min')) {
+              <mat-error>Min 0</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Projects</mat-label>
+            <input matInput type="number" min="0" formControlName="projects" />
+            @if (competencyForm.controls.projects.hasError('min')) {
+              <mat-error>Min 0</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Courses</mat-label>
+            <input matInput type="number" min="0" formControlName="courses" />
+            @if (competencyForm.controls.courses.hasError('min')) {
+              <mat-error>Min 0</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+      } @else {
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Difficulty</mat-label>
+          <mat-select formControlName="difficulty">
+            @for (diff of difficulties; track diff) {
+              <mat-option [value]="diff">{{ diff | titlecase }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <div class="grid grid-cols-2 gap-3">
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Estimated Time</mat-label>
+            <input matInput type="number" min="1" formControlName="estimatedTime" />
+            @if (competencyForm.controls.estimatedTime.hasError('min')) {
+              <mat-error>Must be at least 1</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Time Unit</mat-label>
+            <mat-select formControlName="timeUnit">
+              @for (unit of timeUnits; track unit) {
+                <mat-option [value]="unit">{{ unit | titlecase }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      }
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Description (Optional)</mat-label>
+        <textarea
+          matInput
+          rows="3"
+          formControlName="description"
+          placeholder="Brief notes about this competency..."></textarea>
+        @if (competencyForm.controls.description.hasError('maxlength')) {
+          <mat-error>Cannot exceed 255 characters</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="mt-4 flex justify-end gap-3 pt-2">
+        <button
+          type="button"
+          mat-button
+          (click)="cancel.emit()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          mat-flat-button
+          color="primary"
+          [disabled]="competencyForm.invalid">
+          Save
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

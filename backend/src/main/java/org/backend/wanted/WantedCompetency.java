@@ -2,9 +2,11 @@ package org.backend.wanted;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.backend.category.Category;
 import org.backend.common.enums.Demand;
 import org.backend.common.enums.Difficulty;
 import org.backend.common.enums.TimeUnit;
+import org.backend.user.User;
 
 @Entity
 @Table(name = "wanted_competencies")
@@ -18,7 +20,7 @@ public class WantedCompetency {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 120)
+    @Column(nullable = false, length = 120)
     private String name;
 
     private String description;
@@ -37,9 +39,11 @@ public class WantedCompetency {
     @Column(length = 20)
     private TimeUnit timeUnit;
 
-    @Column(nullable = false)
-    private Long categoryId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
 
-    @Column(nullable = false)
-    private Long userId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 }

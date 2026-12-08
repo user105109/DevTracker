@@ -2,8 +2,10 @@ package org.backend.learning;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.backend.category.Category;
 import org.backend.common.enums.Demand;
 import org.backend.common.enums.Proficiency;
+import org.backend.user.User;
 
 @Entity
 @Table(name = "learning_competencies")
@@ -17,17 +19,17 @@ public class LearningCompetency {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 120)
+    @Column(nullable = false, length = 120)
     private String name;
 
     private String description;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
+    @Column(nullable = false)
     private Proficiency proficiency;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
+    @Column(nullable = false)
     private Demand demand;
 
     private Integer certifications = 0;
@@ -36,9 +38,11 @@ public class LearningCompetency {
 
     private Integer courses = 0;
 
-    @Column(nullable = false)
-    private Long categoryId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
 
-    @Column(nullable = false)
-    private Long userId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 }

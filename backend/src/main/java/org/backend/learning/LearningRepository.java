@@ -12,4 +12,6 @@ public interface LearningRepository extends JpaRepository<LearningCompetency, Lo
     Optional<LearningCompetency> findByIdAndUserId(Long id, Long userId);
     List<LearningCompetency> findAllByUserId(Long userId);
     boolean existsByCategoryId(Long categoryId);
+    boolean existsByNameAndUserId(String name, Long userId);
+    boolean existsByNameIgnoreCaseAndUser_Id(String name, Long userId);
 }

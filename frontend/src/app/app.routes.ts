@@ -15,11 +15,6 @@ export const routes: Routes = [
     loadComponent: () => import('./features/my-competencies/my-competencies').then(m => m.MyCompetencies)
   },
   // {
-  //   path: 'competencies/new',
-  //   canActivate: [authGuard],
-  //   loadComponent: () => import('./components/competencies/competencies.component').then(m => m.CompetenciesComponent)
-  // },
-  // {
   //   path: 'want-to-learn',
   //   canActivate: [authGuard],
   //   loadComponent: () => import('./components/want-to-learn/want-to-learn.component').then(m => m.WantToLearnComponent)

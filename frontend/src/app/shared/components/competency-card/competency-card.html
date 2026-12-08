@@ -1,0 +1,79 @@
+<div class="flex h-full flex-col justify-between rounded-sm border border-gray-300 border-t-4 border-t-indigo-600 bg-white p-5 shadow-sm">
+
+  <!-- Top / Middle Details -->
+  <div>
+    <!-- Header row: Title + Delete icon -->
+    <div class="flex items-start justify-between gap-2">
+      <h3 class="text-xl font-bold text-gray-900">
+        {{ competency().name }}
+      </h3>
+
+      <button
+        type="button"
+        mat-icon-button
+        color="warn"
+        aria-label="Delete competency"
+        class="-mt-2 -mr-2"
+        (click)="delete.emit()">
+        <mat-icon class="text-lg">delete_outline</mat-icon>
+      </button>
+    </div>
+
+    <!-- Sub-badge: Proficiency (Learning) vs Difficulty (Wanted) -->
+    <p class="mt-1 text-xs font-bold tracking-wide text-indigo-600 uppercase">
+      @if (type() === 'learning') {
+        {{ asLearning.proficiency }}
+      } @else {
+        {{ asWanted.difficulty }}
+      }
+    </p>
+
+    <!-- Category Name -->
+    <p class="mt-3 text-xs font-bold tracking-wide text-gray-500 uppercase">
+      {{ competency().category.name }}
+    </p>
+
+    <!-- Demand -->
+    <p class="mt-1 text-sm text-gray-800">
+      Demand: {{ competency().demand | titlecase }}
+    </p>
+
+    <!-- Specific Metrics -->
+    @if (type() === 'learning') {
+      <div class="mt-4 space-y-1 text-sm text-gray-800">
+        <p>{{ asLearning.certifications }} Certificates</p>
+        <p>{{ asLearning.projects }} Projects</p>
+        <p>{{ asLearning.courses }} Courses</p>
+      </div>
+    } @else {
+      <p class="mt-4 text-sm text-gray-800">
+        Estimated learning time: {{ asWanted.estimatedTime }} {{ asWanted.timeUnit | lowercase }}
+      </p>
+    }
+
+    <!-- Description -->
+    @if (competency().description) {
+      <p class="mt-4 text-sm text-gray-500">
+        {{ competency().description }}
+      </p>
+    }
+  </div>
+
+  <!-- Bottom Split Buttons (matches your mockup) -->
+  <div class="mt-6 grid grid-cols-2 border border-indigo-400 bg-indigo-50/60">
+    <button
+      type="button"
+      class="border-r border-indigo-400 py-2 text-center text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100"
+      (click)="edit.emit()">
+      Edit
+    </button>
+
+    <button
+      type="button"
+      class="py-2 text-center text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100"
+      (click)="move.emit()">
+      {{ type() === 'learning' ? 'Move to Want to Learn' : 'Start Learning' }}
+    </button>
+  </div>
+
+</div>

@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface CategoryRepository extends JpaRepository<Category, Long> {
-    List<Category> findAllByUser_Id(Long userId);
-    Optional<Category> findByIdAndUser_Id(Long userId, Long categoryId);
-    boolean existsByNameAndUser_Id(String name, Long userId);
+    List<Category> findAllByUserId(Long userId);
+    Optional<Category> findByIdAndUserId(Long id, Long userId);
+    boolean existsByNameIgnoreCaseAndUser_Id(String name, Long userId);
 }
