@@ -24,6 +24,7 @@ export class CompetencyCard {
   move = output<void>();
   delete = output<void>();
 
+
   get asLearning() {
     return this.competency() as LearningResponse;
   }

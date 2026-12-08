@@ -3,6 +3,7 @@ package org.backend.wanted;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.backend.learning.dto.LearningResponse;
 import org.backend.wanted.dto.WantedRequest;
 import org.backend.wanted.dto.WantedResponse;
 import org.springframework.http.HttpStatus;
@@ -17,6 +18,12 @@ import java.util.List;
 public class WantedController {
 
     private final WantedService wantedService;
+
+    @PostMapping("/{id}/start-learning")
+    public ResponseEntity<LearningResponse> startLearning(@PathVariable Long id) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(wantedService.startLearning(id));
+    }
+
 
     @PostMapping
     public ResponseEntity<WantedResponse> createWantedCompetency(

@@ -14,11 +14,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/my-competencies/my-competencies').then(m => m.MyCompetencies)
   },
-  // {
-  //   path: 'want-to-learn',
-  //   canActivate: [authGuard],
-  //   loadComponent: () => import('./components/want-to-learn/want-to-learn.component').then(m => m.WantToLearnComponent)
-  // },
+  {
+    path: 'want-to-learn',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/want-to-learn/want-to-learn').then(m => m.WantToLearn)
+  },
   {
     path: 'categories',
     canActivate: [authGuard],

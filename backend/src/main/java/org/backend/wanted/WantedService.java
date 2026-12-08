@@ -4,7 +4,11 @@ package org.backend.wanted;
 import lombok.RequiredArgsConstructor;
 import org.backend.category.Category;
 import org.backend.category.CategoryRepository;
+import org.backend.common.enums.Proficiency;
 import org.backend.exceptions.ResourceNotFoundException;
+import org.backend.learning.LearningCompetency;
+import org.backend.learning.LearningRepository;
+import org.backend.learning.dto.LearningResponse;
 import org.backend.security.helper.CurrentUser;
 import org.backend.user.User;
 import org.backend.wanted.dto.WantedRequest;
@@ -22,6 +26,31 @@ public class WantedService {
     private final WantedRepository wantedRepository;
     private final CategoryRepository categoryRepository;
     private final CurrentUser currentUser;
+    private final LearningRepository learningRepository;
+
+    public LearningResponse startLearning(Long id) {
+        Long userId = currentUser.getUserId();
+
+        WantedCompetency wanted = wantedRepository.findByIdAndUserId(id, userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Wanted competency not found"));
+
+        LearningCompetency learning = LearningCompetency.builder()
+                .name(wanted.getName())
+                .description(wanted.getDescription())
+                .demand(wanted.getDemand())
+                .category(wanted.getCategory())
+                .user(wanted.getUser())
+                .proficiency(Proficiency.BEGINNER)
+                .certifications(0)
+                .projects(0)
+                .courses(0)
+                .build();
+
+        LearningCompetency saved = learningRepository.save(learning);
+        wantedRepository.delete(wanted);
+
+        return LearningResponse.toDTO(saved);
+    }
 
     public WantedResponse createWantedCompetency(WantedRequest request) {
         if (wantedRepository.existsByNameIgnoreCaseAndUserId(request.name(), currentUser.getUserId())) {
