@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://azurewebsites.net'
+  apiUrl: 'https://devtracker-api-6irv.onrender.com'
 };
