@@ -1,10 +1,11 @@
 import {inject, Service} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
+import {environment} from '../../../environments/environment';
 
 @Service()
 export class ApiService {
   private http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:8080/api';
+  private readonly baseUrl = environment.apiUrl;
 
   get<T>(path: string, params?: HttpParams) {
     return this.http.get<T>(`${this.baseUrl}${path}`, { params });

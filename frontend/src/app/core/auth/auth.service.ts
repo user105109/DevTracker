@@ -2,7 +2,7 @@ import {inject, Service, signal} from '@angular/core';
 import {Router} from '@angular/router';
 import {AuthResponse, LoginRequest, RegisterRequest, UserResponse} from './auth.models';
 import {ApiService} from '../services/api.service';
-import {Observable, tap} from 'rxjs';
+import {tap} from 'rxjs';
 
 @Service()
 export class AuthService {
